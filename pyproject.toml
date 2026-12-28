@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aml-transaction-monitoring"
+version = "0.1.0"
+description = "Anti-money-laundering transaction monitoring on the IBM AML synthetic dataset"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2",
+    "psycopg[binary]>=3.2",   # Postgres driver; cursor.copy() for bulk loads
+    "python-dotenv>=1.0",     # read DB_* settings from .env
+]
+
+[dependency-groups]
+# Install with: pip install -e . --group dev   (or: uv sync)
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+# Project name and package name differ, so tell hatch where the package lives
+packages = ["src/amlmon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes, I: import sorting, B: bugbear, UP: modern syntax
+select = ["E", "F", "I", "B", "UP"]
