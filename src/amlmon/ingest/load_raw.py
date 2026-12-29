@@ -148,6 +148,9 @@ def main():
         n_attempts, n_txns = load_patterns(conn, attempts, dataset)
         print(f'patterns: {n_attempts:,} attempts, {n_txns:,} transactions '
               f'in {time.perf_counter() - start:.1f}s')
+        with conn.cursor() as cur:
+            for table in ('raw.accounts', 'raw.transactions', 'raw.laundering_attempts', 'raw.attempt_transactions'):
+                cur.execute(f'ANALYZE {table}')
 
 
 if __name__ == '__main__':

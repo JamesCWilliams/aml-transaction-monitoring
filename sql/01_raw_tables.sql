@@ -15,19 +15,21 @@ CREATE TABLE IF NOT EXISTS raw.transactions (
 );
 
 CREATE TABLE IF NOT EXISTS raw.accounts (
-    bank_name TEXT NOT NULL,
-    bank_id TEXT NOT NULL,
+    bank_name      TEXT NOT NULL,
+    bank_id        TEXT NOT NULL,
     account_number TEXT NOT NULL,
-    entity_id TEXT NOT NULL,
-    entity_name TEXT NOT NULL,
-    dataset TEXT NOT NULL
+    entity_id      TEXT NOT NULL,
+    entity_name    TEXT NOT NULL,
+    dataset        TEXT NOT NULL,
+    PRIMARY KEY (dataset, bank_id, account_number)
 );
 
 CREATE TABLE IF NOT EXISTS raw.laundering_attempts (
     attempt_id INTEGER NOT NULL,
-    dataset TEXT NOT NULL,
-    typology TEXT NOT NULL,
-    detail TEXT
+    dataset    TEXT NOT NULL,
+    typology   TEXT NOT NULL,
+    detail     TEXT,
+    PRIMARY KEY (dataset, attempt_id)
 );
 
 CREATE TABLE IF NOT EXISTS raw.attempt_transactions (
